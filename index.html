@@ -1,172 +1,335 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>TepoMos - Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #0f0f0f;
-            color: white;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        .pdf-container {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 50px rgba(102, 126, 234, 0.3);
-            transform: translateZ(0);
-            will-change: scroll-position;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .pdf-embed {
-            width: 100%;
-            height: 90vh;
-            border: none;
-            display: block;
-            transform: translateZ(0);
-            -webkit-transform: translateZ(0);
-            will-change: contents;
-            -webkit-touch-callout: none;
-            -webkit-user-select: none;
-            touch-action: pan-y;
-        }
-
-        .fallback {
-            display: none;
-            text-align: center;
-            padding: 60px 20px;
-            background: #1a1a1a;
-            border-radius: 12px;
-        }
-
-        .fallback h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-        }
-
-        .fallback a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 0;
-                margin: 0;
-                max-width: 100%;
-            }
-
-            .pdf-container {
-                border-radius: 0;
-                box-shadow: none;
-                height: 100vh;
-            }
-
-            .pdf-embed {
-                height: 100vh;
-                height: 100dvh; /* Dynamic viewport height for mobile */
-            }
-
-            .fallback {
-                padding: 40px 20px;
-                border-radius: 0;
-            }
-
-            .fallback h2 {
-                font-size: 1.5em;
-            }
-
-            .fallback p {
-                font-size: 0.9em;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .pdf-embed {
-                height: 100vh;
-                height: 100dvh;
-            }
-        }
-
-        /* Landscape mobile optimization */
-        @media (max-width: 768px) and (orientation: landscape) {
-            .pdf-embed {
-                height: 100vh;
-                height: 100dvh;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected planning, geospatial, field and digital work by Tepo Mosweu.">
+  <title>Tepo Mosweu | Planning &amp; Geospatial Portfolio</title>
+  <link rel="canonical" href="https://lmrgawdly.github.io/keteemane-geo/">
+  <meta property="og:title" content="Tepo Mosweu | Planning &amp; Geospatial Portfolio">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lmrgawdly.github.io/keteemane-geo/">
+  <meta property="og:description" content="Explore neighbourhood design, GIS analysis and survey fieldwork by Tepo Mosweu.">
+  <meta property="og:image" content="https://lmrgawdly.github.io/keteemane-geo/atlas/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Tepo Mosweu","url":"https://lmrgawdly.github.io/keteemane-geo/","knowsAbout":["Urban planning","GIS","Cartography"]}
+  </script>
+  <link rel="preload" href="atlas/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="atlas/leaflet.css">
+  <script defer src="atlas/d3-array.min.js"></script>
+  <script defer src="atlas/d3-geo.min.js"></script>
+  <script defer src="atlas/topojson.min.js"></script>
+  <script defer src="atlas/leaflet.js"></script>
+  <script defer src="atlas/portfolio.js"></script>
+  <style>
+    :root {
+      --ink: #17352f; --deep: #11342e; --paper: #f4f1e9; --white: #fffdf8;
+      --muted: #52665e; --line: #d4dcd1; --accent: #a04722; --lime: #cce0ab;
+      --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", "Trebuchet MS", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; } img { display: block; max-width: 100%; } button { font: inherit; }
+    ::selection { background: var(--lime); color: var(--deep); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .shell { width: min(100% - 80px, 1380px); margin-inline: auto; }
+    .eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .skip { position: absolute; top: -80px; left: 12px; z-index: 10; padding: 12px; background: white; }
+    .skip:focus { top: 12px; }
+    .site-header { background: var(--deep); color: var(--white); border-bottom: 1px solid #ffffff2d; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 20px; }
+    .brand { text-decoration: none; font: 600 1.35rem var(--serif); letter-spacing: -.04em; white-space: nowrap; }
+    .brand span { color: var(--lime); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 42px); }
+    .nav-links a { text-decoration: none; font-size: .84rem; font-weight: 600; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--lime); }
+    .nav-links .nav-cta { padding: 10px 17px; border: 1px solid #ffffff75; border-radius: 100px; }
+    .hero { background: var(--deep); color: var(--white); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; align-items: stretch; min-height: 600px; }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 85px 6% 100px 0; }
+    .hero .eyebrow { color: var(--lime); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.045em; }
+    h1 { max-width: 710px; margin: 28px 0; font-size: clamp(3.6rem, 6.3vw, 7.6rem); line-height: .99; }
+    h1 em { color: var(--lime); font-weight: 400; }
+    .hero-intro { max-width: 470px; color: #d1dfd6; font-size: 1.08rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 48px; padding: 13px 20px; border-radius: 100px; text-decoration: none; font-size: .85rem; font-weight: 700; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-3px); }
+    .button-solid { background: var(--lime); color: var(--deep); }
+    .button-outline { border: 1px solid #d9e9de88; color: var(--white); }
+    .section { padding-block: clamp(74px, 9vw, 132px); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 40px; }
+    .section-heading .eyebrow { color: var(--accent); }
+    h2 { margin: 12px 0 0; font-size: clamp(2.8rem, 5vw, 5.3rem); line-height: 1.05; }
+    .section-heading p { max-width: 330px; margin: 0 0 5px; color: var(--muted); line-height: 1.65; font-size: .93rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 34px; }
+    .filter { border: 1px solid #b9c6bb; border-radius: 100px; padding: 10px 17px; background: transparent; color: var(--ink); cursor: pointer; font-size: .82rem; font-weight: 700; }
+    .filter:hover, .filter[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+    .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .project { min-width: 0; background: var(--white); border: 1px solid var(--line); }
+    .project[hidden] { display: none; }
+    .project-image { display: block; height: clamp(250px, 28vw, 410px); overflow: hidden; background: #d6e0d8; }
+    .project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .project-image:hover img { transform: scale(1.035); }
+    .project-image.contain { padding: 18px; background: #e1e8df; }
+    .project-image.contain img { object-fit: contain; }
+    .project-content { padding: clamp(22px, 3vw, 34px); }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 17px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    h3 { margin-bottom: 13px; font-size: clamp(1.55rem, 2.4vw, 2.25rem); }
+    .project-content p { max-width: 580px; min-height: 3.3em; margin-bottom: 20px; color: #4c5d55; font-size: .92rem; line-height: 1.7; }
+    .project-link { display: inline-block; padding-bottom: 5px; border-bottom: 1px solid var(--accent); text-decoration: none; font-size: .8rem; font-weight: 700; }
+    .project-link:hover { color: var(--accent); }
+    .field-section { background: #dce4d3; padding-block: clamp(72px, 8vw, 110px); }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px, 7vw, 115px); align-items: center; }
+    .field-photo { position: relative; aspect-ratio: 1.16; }
+    .field-photo > img:not(.field-inset) { width: 88%; height: 90%; object-fit: cover; object-position: center; }
+    .field-inset { position: absolute; right: 0; bottom: 0; width: 42%; height: 50%; border: 9px solid #dce4d3; object-fit: cover; }
+    .field-copy .eyebrow { color: #9a4f32; }
+    .field-copy h2 { margin: 18px 0 26px; }
+    .field-copy > p { max-width: 510px; color: #41574e; font-size: 1rem; line-height: 1.8; }
+    .field-points { display: grid; gap: 13px; padding: 0; margin: 25px 0 0; list-style: none; }
+    .field-points li { padding: 13px 0; border-top: 1px solid #b9cbbc; font-size: .88rem; }
+    .field-points strong { display: inline-block; width: 90px; color: var(--ink); }
+    .about { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(35px, 8vw, 150px); border-top: 1px solid var(--line); }
+    .about .eyebrow { color: var(--accent); }
+    .about h2 { margin-top: 15px; }
+    .about-copy { max-width: 690px; font-size: 1.08rem; line-height: 1.8; color: #40584c; }
+    .about-copy p { margin-bottom: 22px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .skills span { border: 1px solid #b9c6bb; border-radius: 100px; padding: 8px 13px; font-size: .75rem; font-weight: 700; color: var(--ink); }
+    .contact { background: var(--deep); color: var(--white); padding-block: 80px; }
+    .contact-inner { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+    .contact .eyebrow { color: var(--lime); }
+    .contact h2 { margin: 14px 0 0; max-width: 690px; }
+    .contact .button { flex: 0 0 auto; }
+    footer { background: #0c2923; color: #c9ddd1; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 27px; font-size: .78rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { text-decoration: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy { animation: enter .75s ease-out both; }
+      .hero-art { animation: enter .9s .1s ease-out both; }
+      @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    }
+    @media (max-width: 850px) {
+      .shell { width: min(100% - 40px, 1380px); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 65px 0; }
+      .field-grid { gap: 35px; }
+      .about { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav { min-height: 68px; }
+      .nav-links { gap: 16px; }
+      .section-heading, .contact-inner { align-items: start; flex-direction: column; }
+      .work-grid, .field-grid { grid-template-columns: 1fr; }
+      .project-image { height: 260px; }
+      .project-content p { min-height: 0; }
+      .field-photo { aspect-ratio: 1.1; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+  </style>
+  <link rel="stylesheet" href="atlas/portfolio.css">
 </head>
 <body>
-    <div class="container">
-        <div class="pdf-container">
-            <iframe 
-                class="pdf-embed" 
-                id="pdfFrame"
-                src="images/portfolio1.pdf#toolbar=0&navpanes=0&scrollbar=1&zoom=page-width" 
-                type="application/pdf"
-                loading="lazy"
-                allow="fullscreen">
-            </iframe>
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#top"><svg viewBox="0 0 40 40" width="36" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="9" ry="17"/><path d="M0 20H40M20 0V40M6 10Q20 17 34 10M6 30Q20 23 34 30"/></svg>Tepo Mosweu</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#locations">Map</a>
+        <a href="#field">Fieldwork</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="mailto:tepomosweu@outlook.com">Get in touch &#8599;</a>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid shell">
+        <div class="hero-copy">
+          <span class="eyebrow">Urban planning &nbsp;/&nbsp; GIS &nbsp;/&nbsp; Fieldwork</span>
+          <h1 id="hero-title">Making sense<br>of <em>place.</em></h1>
+          <p class="hero-intro">I'm Tepo Mosweu. I use field surveys, satellite imagery and maps to understand how people use land and plan for change.</p>
+          <div class="hero-actions">
+            <a class="button button-solid" href="#work">Explore my work <span aria-hidden="true">&#8599;</span></a>
+            <a class="button button-outline" href="images/portfolio1.pdf" download>Download PDF <span aria-hidden="true">&#8595;</span></a>
+          </div>
         </div>
-
-        <div class="fallback">
-            <h2>PDF Viewer Not Supported</h2>
-            <p>Your browser doesn't support embedded PDFs. <a href="images/portfolio1.pdf" target="_blank">Click here to view the portfolio.</a></p>
+        <div class="hero-art">
+          <img id="fallback" src="demo-assets/notwane.webp" alt="Notwane East neighbourhood plan">
+          <div class="sphere">
+            <canvas hidden width="1100" height="1100" aria-label="Globe highlighting Botswana. Drag horizontally to rotate or use the controls."></canvas>
+            <a hidden id="locator" href="#locations" aria-label="Explore Botswana projects on the map" title="Explore Botswana projects"></a>
+          </div>
+          <div class="controls" hidden>
+            <button aria-label="Rotate west" data-step="-20">&#8592;</button>
+            <button id="home">Botswana</button>
+            <button aria-label="Rotate east" data-step="20">&#8594;</button>
+            <button id="spin">Play</button>
+          </div>
         </div>
+      </div>
+    </section>
+    <section class="section shell" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">01 / Portfolio</span><h2 id="work-title">Selected work</h2></div>
+        <p>Explore the projects by discipline or <a href="#locations">find them on the map</a>.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All work</button>
+        <button class="filter" type="button" data-filter="planning" aria-pressed="false">Planning</button>
+        <button class="filter" type="button" data-filter="gis" aria-pressed="false">GIS &amp; maps</button>
+        <button class="filter" type="button" data-filter="digital" aria-pressed="false">Digital</button>
+        <button class="filter" type="button" data-filter="built" aria-pressed="false">Built environment</button>
+      </div>
+      <div class="work-grid">
+        <article id="notwane" class="project" data-category="planning">
+          <a class="project-image" href="images/notwaneFINAL2.jpg" target="_blank" rel="noopener" aria-label="Open full-size Notwane East plan">
+            <img src="demo-assets/notwane.webp" alt="Notwane East neighbourhood land-use and movement plan" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Planning / Academic</span><span>Notwane East, Botswana</span></div>
+            <h3>Designing a neighbourhood around its landscape</h3>
+            <p>A concept plan exploring compact development, open space and movement while responding to steep terrain, waterways and an existing utility corridor.</p>
+            <a class="project-link" href="images/notwaneFINAL2.jpg" target="_blank" rel="noopener">View the plan &#8599;</a>
+          </div>
+        </article>
+        <article id="applications" class="project" data-category="planning gis">
+          <a class="project-image contain" href="demo-assets/applications.webp" target="_blank" rel="noopener" aria-label="Open larger Kgatleng application analysis board">
+            <img src="demo-assets/applications.webp" alt="Kgatleng planning applications, map and aerial imagery analysis board" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Planning / GIS</span><span>Kgatleng, Botswana</span></div>
+            <h3>Tracing patterns in land applications</h3>
+            <p>Compiled planning application information and used aerial imagery to examine how subdivision changed selected parcels over time.</p>
+            <a class="project-link" href="demo-assets/applications.webp" target="_blank" rel="noopener">View the analysis &#8599;</a>
+          </div>
+        </article>
+        <article id="land" class="project" data-category="gis">
+          <a class="project-image contain" href="projects/A1.jpg" target="_blank" rel="noopener" aria-label="Open full-size land-use analysis board">
+            <img src="demo-assets/satellite.webp" alt="Land-use analysis board with aerial imagery and classified areas" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Geospatial analysis</span><span>Remote sensing</span></div>
+            <h3>Reading land from above</h3>
+            <p>Satellite imagery and spatial classification used to interpret land cover and communicate patterns through maps and graphics.</p>
+            <a class="project-link" href="projects/A1.jpg" target="_blank" rel="noopener">View the study &#8599;</a>
+          </div>
+        </article>
+        <article id="routes" class="project" data-category="digital gis">
+          <a class="project-image" href="images/2025-03.png" target="_blank" rel="noopener" aria-label="Open full-size GPS route mapping screenshot">
+            <img src="demo-assets/webmap.webp" alt="Web interface displaying GPS route animation and map visualisation" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Digital / Web GIS</span><span>Independent work</span></div>
+            <h3>Maps made to be explored</h3>
+            <p>Interactive GPS route visualisation makes movement data easier to inspect through a web-based mapping interface.</p>
+            <a class="project-link" href="https://www.datainmotion.ca/" target="_blank" rel="noopener">Visit DataInMotion &#8599;</a>
+          </div>
+        </article>
+        <article id="utilities" class="project" data-category="built gis">
+          <a class="project-image contain" href="projects/Picture3.jpg" target="_blank" rel="noopener" aria-label="Open full-size site utility drawing">
+            <img src="demo-assets/utility.webp" alt="Residential site drawing with annotated utility information" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Site documentation</span><span>Pilane, Botswana</span></div>
+            <h3>Understanding a site before building</h3>
+            <p>An indicative site drawing documenting observed utility features to inform early planning. Underground locations require independent verification before construction.</p>
+            <a class="project-link" href="projects/Picture3.jpg" target="_blank" rel="noopener">View the drawing &#8599;</a>
+          </div>
+        </article>
+        <article id="extension" class="project" data-category="built">
+          <a class="project-image" href="images/pilane-3d1_0006_Layer-3.png" target="_blank" rel="noopener" aria-label="Open Pilane extension concept visual">
+            <img src="demo-assets/pilane.webp" alt="Existing frontage of the Pilane residence" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Design visualisation</span><span>Pilane, Botswana</span></div>
+            <h3>Visualising a residential extension</h3>
+            <p>Compare the existing frontage with draft elevations and 3D views of the proposed extension.</p>
+            <a class="project-link" href="images/pilane-3d1_0006_Layer-3.png" target="_blank" rel="noopener">View the visual &#8599;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="locations" class="section shell" aria-labelledby="map-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">02 / Botswana</span><h2 id="map-title">Project locations</h2></div>
+        <p>Markers show approximate areas, not parcel boundaries. Choose a place to see its studies.</p>
+      </div>
+      <div class="map-layout">
+        <div id="map" aria-label="Project map of south-eastern Botswana"></div>
+        <div class="places">
+          <div id="place-buttons" class="filters"></div>
+          <div id="studies" aria-live="polite"></div>
+          <button id="reset-map" class="project-link">Show all locations</button>
+        </div>
+      </div>
+    </section>
+    <section id="field" class="field-section" aria-labelledby="field-title">
+      <div class="shell field-grid">
+        <div class="field-photo">
+          <img src="demo-assets/field.webp" alt="Survey tripod and instruments positioned in a field" loading="lazy">
+          <img class="field-inset" src="demo-assets/stake.webp" alt="Survey stake marking a point in the field" loading="lazy">
+        </div>
+        <div class="field-copy">
+          <span class="eyebrow">03 / In the field</span>
+          <h2 id="field-title">The map starts on the ground.</h2>
+          <p>Working as a survey field assistant taught me the importance of accurate measurements and careful records. I helped collect GPS/GNSS observations and place boundary and right-of-way stakes so that site information could be used with confidence.</p>
+          <ul class="field-points">
+            <li><strong>Measure</strong> Collect geospatial observations in the field.</li>
+            <li><strong>Mark</strong> Assist with boundary and right-of-way staking.</li>
+            <li><strong>Maintain</strong> Handle field data for reliable GIS use.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section shell about" id="about" aria-labelledby="about-title">
+      <div><span class="eyebrow">04 / About</span><h2 id="about-title">A perspective across scales.</h2></div>
+      <div class="about-copy">
+        <p>I'm Tepo Mosweu, a planning graduate and GIS practitioner with experience in Botswana and Canada. My work moves between land-use analysis, neighbourhood design, survey fieldwork and tools that help people interact with spatial data.</p>
+        <p>I hold a BSc in Urban and Regional Planning from the University of Botswana and a GIS Technology Certificate from NAIT. This portfolio brings together different ways of asking the same question: what does a place need us to understand?</p>
+        <div class="skills" aria-label="Areas of practice">
+          <span>Urban planning</span><span>GIS</span><span>Cartography</span><span>GPS/GNSS</span><span>AutoCAD</span><span>Web mapping</span>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-inner shell">
+        <div><span class="eyebrow">05 / Contact</span><h2 id="contact-title">Have a place or project in mind?</h2></div>
+        <a class="button button-solid" href="mailto:tepomosweu@outlook.com">Let's connect <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner shell">
+      <span>&copy; <span id="year">2026</span> Tepo Mosweu. Planning &amp; geospatial work.</span>
+      <div class="footer-links">
+        <a href="mailto:tepomosweu@outlook.com">Email</a>
+        <a href="https://www.datainmotion.ca/" target="_blank" rel="noopener">DataInMotion</a>
+        <a href="viewer.html">PDF viewer</a>
+      </div>
     </div>
-
-    <script>
-        // Mobile detection and optimization
-        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        const isSmallScreen = window.innerWidth <= 768;
-        const iframe = document.getElementById('pdfFrame');
-        const fallback = document.querySelector('.fallback');
-        
-        // Optimize PDF URL for mobile
-        if (isMobile || isSmallScreen) {
-            // Enable toolbar on mobile for better navigation
-            const pdfUrl = 'images/portfolio1.pdf#toolbar=1&navpanes=0&scrollbar=1&zoom=page-fit';
-            iframe.src = pdfUrl;
-        }
-        
-        // Fallback detection
-        iframe.onerror = function() {
-            document.querySelector('.pdf-container').style.display = 'none';
-            fallback.style.display = 'block';
-        };
-        
-        // Prevent zoom on double-tap (mobile)
-        let lastTouchEnd = 0;
-        document.addEventListener('touchend', function(event) {
-            const now = Date.now();
-            if (now - lastTouchEnd <= 300) {
-                event.preventDefault();
-            }
-            lastTouchEnd = now;
-        }, false);
-    </script>
+  </footer>
+  <dialog aria-labelledby="study-title">
+    <form method="dialog"><button class="filter">Close &times;</button></form>
+    <div id="detail"></div>
+  </dialog>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const filters = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filters.forEach(button => button.addEventListener('click', () => {
+      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+      const selected = button.dataset.filter;
+      projects.forEach(project => {
+        project.hidden = selected !== 'all' && !project.dataset.category.split(' ').includes(selected);
+      });
+    }));
+  </script>
 </body>
 </html>
