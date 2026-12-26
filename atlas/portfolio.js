@@ -1,4 +1,5 @@
 const studies = {
+  mining: 'Symbol shape and colour show the mineral, and symbol area shows the number of workers. Hollow symbols mark mines with no worker count, so missing data is not mistaken for a small workforce.',
   'kgatleng-map': 'Each pie sits on its settlement and grows with the number of applications. Subdivisions make up 82 of the 104, while Mochudi received the widest mix of application types.',
   towers: 'Each dot is one cell, not one tower, and its position is an estimate. The small maps separate the three networks, which overlap along the main roads. An empty area does not mean there is no coverage.',
   pipelines: 'Start with the widest lines, which carry gas and oil across the province, then look at the fine gathering lines around the gas fields in the south-east. The inset shows where the routes meet near Edmonton. For general reference only, not for locating pipelines on the ground.',
