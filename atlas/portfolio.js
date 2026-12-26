@@ -1,15 +1,19 @@
 const studies = {
+  tswana: 'Read it left to right. The pencil sketch sets out the yard, the plan gives each part a place, and the 3D model shows how the low walls lead from the entrance to the verandah.',
+  mabalane: 'Match the drawings to the photos: the columned porch on the front elevation is the same one under construction in the large photo.',
+  village: 'Compare the two aerial views: the underused university plot becomes a park, and the old prison area gains a market and open-air theatre. The night views show the difference the proposed lighting makes.',
+  orapa: 'Read the colours with the contour labels: red and brown mark the plain and the rim, green and yellow the pit floor. The profile on the left shows the same drop as a cross-section, with steps where the mining benches are.',
+  population: 'Circle area shows population. Most people live in the hills and along the main roads in the east. In the west, villages are small and far apart along the Trans-Kalahari road. Figures count each village without its outlying localities.',
   mining: 'Symbol shape and colour show the mineral, and symbol area shows the number of workers. Hollow symbols mark mines with no worker count, so missing data is not mistaken for a small workforce.',
   'kgatleng-map': 'Each pie sits on its settlement and grows with the number of applications. Subdivisions make up 82 of the 104, while Mochudi received the widest mix of application types.',
   towers: 'Each dot is one cell, not one tower, and its position is an estimate. The small maps separate the three networks, which overlap along the main roads. An empty area does not mean there is no coverage.',
   pipelines: 'Start with the widest lines, which carry gas and oil across the province, then look at the fine gathering lines around the gas fields in the south-east. The inset shows where the routes meet near Edmonton. For general reference only, not for locating pipelines on the ground.',
   temperatures: 'The chart compares each station with its usual average for the date: Calgary was 7.9 \u00b0C warmer, and Fort McMurray only 0.7 \u00b0C. Colours between stations are estimates and do not account for elevation.',
-  notwane: 'The layout groups housing around local streets and keeps a continuous green edge. Follow the road network from the commercial plots to see how it connects the different residential densities.',
-  applications: 'The district map groups applications by type. The three aerial views below it trace changes on the ground: compare the shape of the plots and the number of buildings along the same streets.',
+  notwane: 'Start with the ring road, which ties two groups of neighbourhoods to the business district. The smaller maps separate roads and bus stops from walking routes, so each network can be followed on its own.',
   land: 'The study compares slope, drainage and potential hazards before allocating land uses. The maps on the right show how the site changes from an aerial photograph into a set of development constraints.',
   routes: 'A GPS track records positions over time. The route animation pairs a moving map with a video preview so viewers can follow the sequence of a journey rather than just its outline.',
   utilities: 'The drawing brings the plot boundary, buildings and utility observations onto one sheet. A service schedule separates the recorded pipe details from the linework, and inset maps locate the plot.',
-  extension: 'The elevation shows the relationship between the existing roofline and the addition. The cutaway view shows how the proposed room connects to the rest of the house.'
+  extension: 'Follow the numbers from the existing house to the finished one. Pink walls on the plan mark the new work, which added 29 square metres.'
 };
 const dialog = document.querySelector('dialog');
 const detail = document.querySelector('#detail');
@@ -25,18 +29,6 @@ function openStudy(card) {
   const external = originals.get(card).cloneNode(true);
   detail.replaceChildren(card.querySelector('.project-meta').cloneNode(true), title,
     card.querySelector('p').cloneNode(true), image, reading, external);
-  if (card.id === 'extension') {
-    external.textContent = 'Existing frontage';
-    const proposal = document.createElement('a');
-    proposal.href = 'images/pilane-3d2_0000_Pilane-Extension-Projections.png';
-    proposal.target = '_blank';
-    proposal.rel = 'noopener';
-    const drawing = new Image();
-    drawing.alt = 'Proposed extension: elevations, plan and cutaway';
-    drawing.src = proposal.href;
-    proposal.append(drawing, 'Open proposed drawings');
-    detail.append(proposal);
-  }
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -55,8 +47,10 @@ document.querySelectorAll('.project').forEach(card => {
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const places = [
   { name: 'Notwane East', center: [-24.74, 25.94], cards: ['notwane'] },
-  { name: 'Kgatleng', center: [-24.1, 26.3], cards: ['kgatleng-map', 'applications'] },
-  { name: 'Pilane', center: [-24.45, 26.13], cards: ['utilities', 'extension'] }
+  { name: 'Gaborone Village', center: [-24.664, 25.933], cards: ['village'] },
+  { name: 'Kgatleng', center: [-24.1, 26.3], cards: ['kgatleng-map'] },
+  { name: 'Pilane', center: [-24.45, 26.13], cards: ['utilities', 'extension'] },
+  { name: 'Mabalane', center: [-24.628, 26.390], cards: ['mabalane'] }
 ];
 
 function initMap() {

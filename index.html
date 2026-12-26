@@ -87,6 +87,15 @@
     .field-photo { position: relative; aspect-ratio: 1.16; }
     .field-photo > img:not(.field-inset) { width: 88%; height: 90%; object-fit: cover; object-position: center; }
     .field-inset { position: absolute; right: 0; bottom: 0; width: 42%; height: 50%; border: 9px solid #dce4d3; object-fit: cover; }
+    .field-mosaic { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: clamp(150px, 17vw, 235px); grid-auto-flow: dense; gap: 12px; margin-top: clamp(40px, 6vw, 80px); }
+    .field-mosaic figure { position: relative; margin: 0; overflow: hidden; }
+    .field-mosaic .tall { grid-row: span 2; }
+    .field-mosaic .wide { grid-column: span 2; }
+    .field-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .field-mosaic figure:hover img { transform: scale(1.05); }
+    .field-mosaic figcaption { position: absolute; inset: auto 0 0; padding: 34px 14px 12px; color: #fff; font-size: .84rem; font-weight: 600; line-height: 1.3; background: linear-gradient(transparent, #0b2a24d9); }
+    @media (max-width: 760px) { .field-mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; } }
+    @media (prefers-reduced-motion: reduce) { .field-mosaic img { transition: none; } .field-mosaic figure:hover img { transform: none; } }
     .field-copy .eyebrow { color: #9a4f32; }
     .field-copy h2 { margin: 18px 0 26px; }
     .field-copy > p { max-width: 510px; color: #41574e; font-size: 1rem; line-height: 1.8; }
@@ -243,26 +252,48 @@
             <a class="project-link" href="maps/alberta-temperatures.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
           </div>
         </article>
-        <article id="notwane" class="project" data-category="planning">
-          <a class="project-image" href="images/notwaneFINAL2.jpg" target="_blank" rel="noopener" aria-label="Open full-size Notwane East plan">
-            <img src="demo-assets/notwane.webp" alt="Notwane East neighbourhood land-use and movement plan" loading="lazy">
+        <article id="notwane" class="project" data-category="planning gis">
+          <a class="project-image contain" href="maps/notwane-east-masterplan.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: Designing a neighbourhood around its landscape">
+            <img src="maps/notwane-east-masterplan.webp" alt="Notwane East land-use masterplan with road and pedestrian circulation maps" loading="lazy">
           </a>
           <div class="project-content">
             <div class="project-meta"><span>Planning / Academic</span><span>Notwane East, Botswana</span></div>
             <h3>Designing a neighbourhood around its landscape</h3>
-            <p>A concept plan exploring compact development, open space and movement while responding to steep terrain, waterways and an existing utility corridor.</p>
-            <a class="project-link" href="images/notwaneFINAL2.jpg" target="_blank" rel="noopener">View the plan &#8599;</a>
+            <p>A masterplan with housing, a business district, industry and a protected hill, shown with its road network and walking routes.</p>
+            <a class="project-link" href="maps/notwane-east-masterplan.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
           </div>
         </article>
-        <article id="applications" class="project" data-category="planning gis">
-          <a class="project-image contain" href="demo-assets/applications.webp" target="_blank" rel="noopener" aria-label="Open larger Kgatleng application analysis board">
-            <img src="demo-assets/applications.webp" alt="Kgatleng planning applications, map and aerial imagery analysis board" loading="lazy">
+        <article id="population" class="project" data-category="gis">
+          <a class="project-image contain" href="maps/southern-district-population.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: Where people live in the Southern District">
+            <img src="maps/southern-district-population.webp" alt="Map of the Southern District of Botswana with circles sized by village population and a chart of the twelve largest places" loading="lazy">
           </a>
           <div class="project-content">
-            <div class="project-meta"><span>Planning / GIS</span><span>Kgatleng, Botswana</span></div>
-            <h3>Tracing patterns in land applications</h3>
-            <p>Compiled planning application information and used aerial imagery to examine how subdivision changed selected parcels over time.</p>
-            <a class="project-link" href="demo-assets/applications.webp" target="_blank" rel="noopener">View the analysis &#8599;</a>
+            <div class="project-meta"><span>Cartography / GIS</span><span>Southern District, Botswana, 2022</span></div>
+            <h3>Where people live in the Southern District</h3>
+            <p>Eighty-eight towns and villages from the 2022 census, sized by population. Three places hold 43% of the people mapped.</p>
+            <a class="project-link" href="maps/southern-district-population.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
+        <article id="orapa" class="project" data-category="gis digital">
+          <a class="project-image contain" href="maps/orapa-open-pit.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: An open pit in three dimensions">
+            <img src="maps/orapa-open-pit.webp" alt="3D elevation model of an open pit mine with contours, a depth profile and satellite images" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Terrain analysis / 3D</span><span>Orapa, Botswana</span></div>
+            <h3>An open pit in three dimensions</h3>
+            <p>Satellite images, contours and a depth profile come together to show the shape of a diamond mine, 110 m deep along the profile.</p>
+            <a class="project-link" href="maps/orapa-open-pit.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
+        <article id="village" class="project" data-category="planning digital">
+          <a class="project-image contain" href="maps/gaborone-village-regeneration.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: Bringing an old neighbourhood back to life">
+            <img src="maps/gaborone-village-regeneration.webp" alt="3D views of Gaborone Village before and after regeneration, with site photos and renders" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Urban design / 3D</span><span>Gaborone, Botswana</span></div>
+            <h3>Bringing an old neighbourhood back to life</h3>
+            <p>Existing conditions and five proposals, modelled in 3D by day and by night and set beside photos of the site.</p>
+            <a class="project-link" href="maps/gaborone-village-regeneration.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
           </div>
         </article>
         <article id="land" class="project" data-category="gis">
@@ -298,15 +329,37 @@
             <a class="project-link" href="projects/Picture3.jpg" target="_blank" rel="noopener">View the drawing &#8599;</a>
           </div>
         </article>
-        <article id="extension" class="project" data-category="built">
-          <a class="project-image" href="images/pilane-3d1_0006_Layer-3.png" target="_blank" rel="noopener" aria-label="Open Pilane extension concept visual">
-            <img src="demo-assets/pilane.webp" alt="Existing frontage of the Pilane residence" loading="lazy">
+        <article id="extension" class="project" data-category="built digital">
+          <a class="project-image contain" href="maps/pilane-house-extension.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: A house extension, from model to building">
+            <img src="maps/pilane-house-extension.webp" alt="Pilane house extension shown as existing model, floor plan, proposed 3D views and finished building" loading="lazy">
           </a>
           <div class="project-content">
-            <div class="project-meta"><span>Design visualisation</span><span>Pilane, Botswana</span></div>
-            <h3>Visualising a residential extension</h3>
-            <p>Compare the existing frontage with draft elevations and 3D views of the proposed extension.</p>
-            <a class="project-link" href="images/pilane-3d1_0006_Layer-3.png" target="_blank" rel="noopener">View the visual &#8599;</a>
+            <div class="project-meta"><span>Design visualisation</span><span>Pilane, Botswana, 2022</span></div>
+            <h3>A house extension, from model to building</h3>
+            <p>The existing house, the new floor plan, 3D tests of the design and the finished building on one sheet.</p>
+            <a class="project-link" href="maps/pilane-house-extension.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
+        <article id="mabalane" class="project" data-category="built">
+          <a class="project-image contain" href="maps/mabalane-house.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: Drawing a home, then watching it rise">
+            <img src="maps/mabalane-house.webp" alt="Mabalane house drawings with photos of the house under construction" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Technical drawing</span><span>Mabalane, Botswana, 2020</span></div>
+            <h3>Drawing a home, then watching it rise</h3>
+            <p>Floor plan, roof plan and elevations for a two-bedroom house, next to photos taken during construction.</p>
+            <a class="project-link" href="maps/mabalane-house.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
+        <article id="tswana" class="project" data-category="built digital">
+          <a class="project-image contain" href="maps/tswana-homestead-study.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: A Tswana homestead, from pencil to 3D">
+            <img src="maps/tswana-homestead-study.webp" alt="Traditional Tswana homestead shown as a pencil sketch, coloured plan, front elevation and two 3D views" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Personal study / 3D</span><span>Botswana</span></div>
+            <h3>A Tswana homestead, from pencil to 3D</h3>
+            <p>A traditional round house and yard drawn from imagination, then worked up into a plan, an elevation and a 3D model.</p>
+            <a class="project-link" href="maps/tswana-homestead-study.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
           </div>
         </article>
       </div>
@@ -341,6 +394,14 @@
             <li><strong>Maintain</strong> Handle field data for reliable GIS use.</li>
           </ul>
         </div>
+      </div>
+      <div class="shell field-mosaic">
+        <figure class="tall"><img src="demo-assets/field-argo.webp" alt="View over the handlebars of a tracked vehicle following another along a snowy trail" loading="lazy"><figcaption>Following an Argo along a winter trail</figcaption></figure>
+        <figure class="wide"><img src="demo-assets/field-pipeline.webp" alt="Green pipeline in an open trench on snowy ground" loading="lazy"><figcaption>Pipeline exposed in an open trench</figcaption></figure>
+        <figure class="tall"><img src="demo-assets/field-pole.webp" alt="Gloved hand holding a survey pole and controller on snow" loading="lazy"><figcaption>Taking a survey point</figcaption></figure>
+        <figure class="tall"><img src="demo-assets/field-ppe.webp" alt="Tepo Mosweu in a helmet and high-visibility jacket" loading="lazy"><figcaption>Geared up</figcaption></figure>
+        <figure><img src="demo-assets/field-above.webp" alt="Above-ground pipeline on supports beside a gravel road" loading="lazy"><figcaption>Above-ground gas pipeline</figcaption></figure>
+        <figure><img src="demo-assets/field-stakes.webp" alt="Survey stakes loaded in the back of a utility vehicle" loading="lazy"><figcaption>Stakes loaded for the day</figcaption></figure>
       </div>
     </section>
     <section class="section shell about" id="about" aria-labelledby="about-title">
