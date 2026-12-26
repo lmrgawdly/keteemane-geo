@@ -1,4 +1,9 @@
 const studies = {
+  mining: 'Symbol shape and colour show the mineral, and symbol area shows the number of workers. Hollow symbols mark mines with no worker count, so missing data is not mistaken for a small workforce.',
+  'kgatleng-map': 'Each pie sits on its settlement and grows with the number of applications. Subdivisions make up 82 of the 104, while Mochudi received the widest mix of application types.',
+  towers: 'Each dot is one cell, not one tower, and its position is an estimate. The small maps separate the three networks, which overlap along the main roads. An empty area does not mean there is no coverage.',
+  pipelines: 'Start with the widest lines, which carry gas and oil across the province, then look at the fine gathering lines around the gas fields in the south-east. The inset shows where the routes meet near Edmonton. For general reference only, not for locating pipelines on the ground.',
+  temperatures: 'The chart compares each station with its usual average for the date: Calgary was 7.9 \u00b0C warmer, and Fort McMurray only 0.7 \u00b0C. Colours between stations are estimates and do not account for elevation.',
   notwane: 'The layout groups housing around local streets and keeps a continuous green edge. Follow the road network from the commercial plots to see how it connects the different residential densities.',
   applications: 'The district map groups applications by type. The three aerial views below it trace changes on the ground: compare the shape of the plots and the number of buildings along the same streets.',
   land: 'The study compares slope, drainage and potential hazards before allocating land uses. The maps on the right show how the site changes from an aerial photograph into a set of development constraints.',
@@ -50,7 +55,7 @@ document.querySelectorAll('.project').forEach(card => {
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const places = [
   { name: 'Notwane East', center: [-24.74, 25.94], cards: ['notwane'] },
-  { name: 'Kgatleng', center: [-24.1, 26.3], cards: ['applications'] },
+  { name: 'Kgatleng', center: [-24.1, 26.3], cards: ['kgatleng-map', 'applications'] },
   { name: 'Pilane', center: [-24.45, 26.13], cards: ['utilities', 'extension'] }
 ];
 

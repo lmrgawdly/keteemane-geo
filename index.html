@@ -188,6 +188,61 @@
         <button class="filter" type="button" data-filter="built" aria-pressed="false">Built environment</button>
       </div>
       <div class="work-grid">
+        <article id="mining" class="project" data-category="gis">
+          <a class="project-image contain" href="maps/mining-in-botswana.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: Mapping where Botswana mines">
+            <img src="maps/mining-in-botswana.webp" alt="Map of mines in Botswana on shaded relief, with a ranked chart of workers per mine" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Cartography / GIS</span><span>Botswana, 2023</span></div>
+            <h3>Mapping where Botswana mines</h3>
+            <p>Twelve mines on shaded terrain, with symbols sized by workforce and a close-up of the crowded Orapa and Letlhakane area.</p>
+            <a class="project-link" href="maps/mining-in-botswana.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
+        <article id="kgatleng-map" class="project" data-category="planning gis">
+          <a class="project-image contain" href="maps/kgatleng-planning-applications.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: 104 planning applications, one busy corridor">
+            <img src="maps/kgatleng-planning-applications.webp" alt="Map of planning applications in Kgatleng, with pie charts by settlement and a stacked bar chart" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Planning / GIS</span><span>Kgatleng, Botswana</span></div>
+            <h3>104 planning applications, one busy corridor</h3>
+            <p>Applications received at Kgatleng District Council in June 2021, mapped by settlement and type. All but one came from the strip between Mochudi and Modipane.</p>
+            <a class="project-link" href="maps/kgatleng-planning-applications.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
+        <article id="towers" class="project" data-category="gis">
+          <a class="project-image contain" href="maps/cell-towers-botswana.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: Reading a mobile network from open data">
+            <img src="maps/cell-towers-botswana.webp" alt="Dark map of mobile cell locations in Botswana, coloured by network" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Cartography / Open data</span><span>Botswana, 2025</span></div>
+            <h3>Reading a mobile network from open data</h3>
+            <p>About 2,000 crowd-sourced cell records on three networks. They trace the main highways, showing where people recorded as much as where signal exists.</p>
+            <a class="project-link" href="maps/cell-towers-botswana.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
+        <article id="pipelines" class="project" data-category="gis">
+          <a class="project-image contain" href="maps/pipelines-of-alberta.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: Untangling 297,000 km of pipeline">
+            <img src="maps/pipelines-of-alberta.webp" alt="Map of operating pipelines in Alberta, coloured by product, with an Edmonton close-up" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Cartography / GIS</span><span>Alberta, Canada, 2025</span></div>
+            <h3>Untangling 297,000 km of pipeline</h3>
+            <p>Alberta's operating pipelines, coloured by what they carry and drawn wider for larger pipe, so a very dense network can be read at a glance.</p>
+            <a class="project-link" href="maps/pipelines-of-alberta.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
+        <article id="temperatures" class="project" data-category="gis">
+          <a class="project-image contain" href="maps/alberta-temperatures.pdf" target="_blank" rel="noopener" aria-label="Open full-size PDF: A warm day across Alberta">
+            <img src="maps/alberta-temperatures.webp" alt="Map of Alberta temperatures in one-degree bands, with a chart comparing each station to its usual average" loading="lazy">
+          </a>
+          <div class="project-content">
+            <div class="project-meta"><span>Cartography / Spatial analysis</span><span>Alberta, Canada, 2025</span></div>
+            <h3>A warm day across Alberta</h3>
+            <p>Daily average temperatures on June 6, 2025, interpolated from nine stations. Hatching marks the areas too far from a station to trust.</p>
+            <a class="project-link" href="maps/alberta-temperatures.pdf" target="_blank" rel="noopener">Open the full-size PDF &#8599;</a>
+          </div>
+        </article>
         <article id="notwane" class="project" data-category="planning">
           <a class="project-image" href="images/notwaneFINAL2.jpg" target="_blank" rel="noopener" aria-label="Open full-size Notwane East plan">
             <img src="demo-assets/notwane.webp" alt="Notwane East neighbourhood land-use and movement plan" loading="lazy">
@@ -321,7 +376,7 @@
   </dialog>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    const filters = document.querySelectorAll('.filter');
+    const filters = document.querySelectorAll('.filter[data-filter]');
     const projects = document.querySelectorAll('.project');
     filters.forEach(button => button.addEventListener('click', () => {
       filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
