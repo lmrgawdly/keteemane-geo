@@ -1,4 +1,5 @@
 const studies = {
+  paper: 'The study combines a literature review, observation, questionnaires and interviews. It looks at challenges young people face, including social exclusion, unemployment and substance abuse, and at the part public space can play. Full title: An Empirical Case Study on Public Spaces and Youth Health and Mental Well-being in Botswana Cities and Major Urban Villages. Vol. 9, No. 2, pages 79 to 108. DOI 10.32891/jps.v9i2.1802.',
   tswana: 'Read it left to right. The pencil sketch sets out the yard, the plan gives each part a place, and the 3D model shows how the low walls lead from the entrance to the verandah.',
   mabalane: 'Match the drawings to the photos: the columned porch on the front elevation is the same one under construction in the large photo.',
   village: 'Compare the two aerial views: the underused university plot becomes a park, and the old prison area gains a market and open-air theatre. The night views show the difference the proposed lighting makes.',
@@ -99,101 +100,6 @@ function initMap() {
   new ResizeObserver(() => map.invalidateSize()).observe(map.getContainer());
 }
 
-async function initGlobe() {
-  // Natural Earth 1:110m country boundaries from world-atlas 2.0.2.
-  const world = await (await fetch('atlas/world.json')).json();
-  const land = topojson.feature(world, world.objects.land);
-  const borders = topojson.mesh(world, world.objects.countries, (a, b) => a !== b);
-  const botswana = topojson.feature(world, world.objects.countries).features.find(f => +f.id === 72);
-  const canvas = document.querySelector('canvas');
-  const locator = document.querySelector('#locator');
-  const ctx = canvas.getContext('2d');
-  const projection = d3.geoOrthographic().translate([550, 550]).scale(480);
-  const path = d3.geoPath(projection, ctx);
-  const grid = d3.geoGraticule10();
-  const sphere = { type: 'Sphere' };
-  const shade = ctx.createRadialGradient(370, 280, 50, 500, 470, 600);
-  shade.addColorStop(0, '#ffffff12');
-  shade.addColorStop(.65, '#061f1d10');
-  shade.addColorStop(1, '#001c1ac0');
-  let longitude = 18;
-  function paint(shape, fill, stroke, width = 1) {
-    ctx.beginPath();
-    path(shape);
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
-  }
-  function draw() {
-    ctx.clearRect(0, 0, 1100, 1100);
-    projection.rotate([-longitude, 6]);
-    ctx.strokeStyle = '#cee8be50';
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 180; i++) {
-      ctx.save();
-      ctx.translate(550, 550);
-      ctx.rotate(i * Math.PI / 90);
-      ctx.beginPath();
-      ctx.moveTo(0, 494);
-      ctx.lineTo(0, i % 5 ? 502 : 518);
-      ctx.stroke();
-      ctx.restore();
-    }
-    paint(sphere, '#123e36');
-    paint(land, '#a9c6a0', '#dceac9', 1.5);
-    paint(borders, null, '#335b4e', 1.4);
-    paint(grid, null, '#e0f3cd4a');
-    paint(sphere, shade, '#e0f3cd99', 2);
-    paint(botswana, '#ea8650', '#fff4cd', 2);
-    locator.hidden = d3.geoDistance([longitude, -6], [24, -22]) >= 1.25;
-    if (!locator.hidden) {
-      const [x,y] = projection([24, -22]);
-      locator.style.left = `${100 * x / canvas.width}%`;
-      locator.style.top = `${100 * y / canvas.height}%`;
-      ctx.beginPath();
-      ctx.arc(x, y, 8, 0, Math.PI * 2);
-      ctx.fillStyle = '#fff7d9';
-      ctx.fill();
-      ctx.strokeStyle = '#143f34';
-      ctx.stroke();
-    }
-  }
-  draw();
-  document.querySelector('#fallback').hidden = true;
-  canvas.hidden = false;
-  document.querySelector('.controls').hidden = false;
-  const spin = document.querySelector('#spin');
-  let timer;
-  function stop() {
-    clearInterval(timer);
-    timer = null;
-    spin.textContent = 'Play';
-  }
-  spin.onclick = () => {
-    if (timer) return stop();
-    spin.textContent = 'Pause';
-    timer = setInterval(() => { longitude += .25; draw(); }, 40);
-  };
-  locator.onfocus = stop;
-  locator.onpointerenter = stop;
-  document.querySelector('#home').onclick = () => { stop(); longitude = 18; draw(); };
-  document.querySelectorAll('[data-step]').forEach(button => {
-    button.onclick = () => { stop(); longitude += Number(button.dataset.step); draw(); };
-  });
-  let start;
-  canvas.onpointerdown = event => {
-    stop();
-    canvas.setPointerCapture(event.pointerId);
-    start = { x: event.clientX, longitude };
-  };
-  canvas.onpointermove = event => {
-    if (!canvas.hasPointerCapture(event.pointerId)) return;
-    longitude = start.longitude - (event.clientX - start.x) * 160 / canvas.clientWidth;
-    draw();
-  };
-  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(canvas);
-}
-
-initGlobe().catch(error => console.warn('Using the static plan instead of the globe.', error));
 const observer = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   observer.disconnect();
